@@ -1,0 +1,246 @@
+/*
+ * Placement Buddy AI — design tokens (Phase 2).
+ * Source of truth: finalized design-system specification (Figma node 1:2 audit).
+ * Every value here maps to an approved token; do not add ad-hoc values in components.
+ */
+@import "tailwindcss";
+
+@theme static {
+  /* ---- Breakpoints (approved: 640 / 768 / 1024). Tailwind rem units at 16px root. ---- */
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+
+  /* ---- Font families ---- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Surfaces ---- */
+  --color-page: #080b14; /* implementation decision: page background */
+  --color-section-alt: #0e1424;
+  --color-surface: #121a2b;
+  --color-raised: #182238;
+  --color-primary-tint: #1e1b4b;
+  --color-nav: #080b14d9; /* 85% base, used with backdrop blur */
+
+  /* ---- Borders ---- */
+  --color-border: #1e293b;
+  --color-border-strong: #334155;
+  --color-border-primary-soft: #4f46e566;
+  --color-border-primary-faint: #4f46e54d;
+
+  /* ---- Text ---- */
+  --color-text-primary: #f8fafc;
+  --color-text-accent-light: #e0e7ff;
+  --color-text-secondary: #94a3b8;
+  --color-text-on-success: #080b14;
+
+  /* ---- Brand and status ---- */
+  --color-white: #ffffff;
+  --color-brand: #4f46e5;
+  --color-brand-indigo: #6366f1;
+  --color-brand-violet: #8b5cf6;
+  --color-accent-cyan: #22d3ee;
+  --color-success: #10b981;
+
+  /* ---- Alpha tints ---- */
+  --color-tint-primary-50: #1e1b4b80;
+  --color-tint-primary-60: #1e1b4b99;
+  --color-tint-primary-30: #1e1b4b4d;
+  --color-glow-primary: #4f46e526;
+  --color-glow-violet: #8b5cf61a;
+  --color-glow-cyan: #22d3ee1a;
+
+  /* ---- Radii (12 compact cards, 16 major cards, 20 large containers) ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ---- Shadows ---- */
+  --shadow-btn: 0px 4px 6px -1px #0000001a, 0px 2px 4px -2px #0000001a;
+  --shadow-showcase: 0px 25px 50px -12px #00000040;
+  --shadow-logo: 0px 1px 1px #0000000d;
+}
+
+/* ---- Gradients (not expressible as theme colors; exposed as utilities) ---- */
+@utility bg-grad-brand-3 {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #8b5cf6 100%);
+}
+@utility bg-grad-brand-2 {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+}
+@utility bg-grad-cta {
+  background-image: linear-gradient(90deg, #4f46e5 0%, #6163f0 100%);
+}
+@utility bg-grad-cta-section {
+  background-image: linear-gradient(180deg, #1e1b4b4d 0%, #0e1424 50%, #080b14 100%);
+}
+@utility bg-grad-connector {
+  /* Apply opacity: 0.4 on the element itself, not in the gradient. */
+  background-image: linear-gradient(90deg, #4f46e5 0%, #8b5cf6 50%, #22d3ee 100%);
+}
+@utility bg-grad-hero-halo {
+  background-image: linear-gradient(
+    39.64deg,
+    rgba(79, 70, 229, 0.2) 0%,
+    rgba(139, 92, 246, 0.1) 50%,
+    rgba(34, 211, 238, 0.15) 100%
+  );
+}
+@utility text-grad-hero {
+  background-image: linear-gradient(90deg, #8b5cf6 0%, #6366f1 50%, #22d3ee 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---- Typography tokens (Inter / Source Code Pro). Mobile values are below 640px. ---- */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  @media (min-width: 40rem) {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -1.4px;
+  }
+}
+@utility type-h2 {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  @media (min-width: 40rem) {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.7px;
+  }
+}
+@utility type-h2-trust {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+@utility type-stat-lg {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+@utility type-stat-md {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+@utility type-h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+@utility type-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+@utility type-wordmark {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+}
+@utility type-body-l {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+@utility type-ui {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* ---- Global base ---- */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-page);
+    color: var(--color-text-primary);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Anchor targets sit below the sticky nav (65px tall in Figma). Implementation decision. */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 2px;
+  }
+}
