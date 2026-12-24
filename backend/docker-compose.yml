@@ -1,0 +1,28 @@
+# Local development database only. Production uses Neon (managed PostgreSQL), never this file.
+name: placement-buddy-dev
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: placement-buddy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-placement_buddy}
+      POSTGRES_USER: ${POSTGRES_USER:-placement_buddy}
+      # Required: Compose stops with an error if this is missing from backend/.env. No default is supplied.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
+    ports:
+      # Bound to loopback only, so the database is not reachable from other machines on your network.
+      # Port 5432 is fixed. If it is already in use, change POSTGRES_PORT in .env deliberately; nothing changes silently.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - placement_buddy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  placement_buddy_pgdata:
