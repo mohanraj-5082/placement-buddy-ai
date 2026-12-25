@@ -12,7 +12,7 @@ export function AIIntelligence() {
   return (
     <Section id="ai-intelligence" top="standard" bottom="standard">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <Stack gap="xl" align="start" className="lg:col-span-5">
             <Heading as="h2" variant="h2">
               {aiIntelligence.heading}
@@ -28,7 +28,7 @@ export function AIIntelligence() {
             </ul>
           </Stack>
 
-          <Card variant="large" className="flex flex-col gap-5 lg:col-span-7">
+          <Card variant="large" className="flex flex-col gap-5 max-sm:p-3 lg:col-span-7">
             <div className="flex items-center justify-between gap-3">
               <Badge variant="muted">Illustrative sample conversation</Badge>
             </div>
@@ -40,7 +40,7 @@ export function AIIntelligence() {
               </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border-strong bg-primary-tint">
                 <AssetPlaceholder size={18} manifestId="1:658" shape="circle" />
               </span>
@@ -49,11 +49,11 @@ export function AIIntelligence() {
                   <p className="type-eyebrow text-accent-cyan">{conversation.assistantLabel}</p>
                   <p className="type-body-l text-text-primary">{conversation.assistantMessage}</p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {conversation.roadmap.map((item) => (
                     <div
                       key={item.title}
-                      className="flex min-h-11 items-center justify-between gap-3 rounded-md border border-border bg-surface px-3.5 py-3"
+                      className="flex min-h-11 items-center justify-between gap-3 rounded-md border border-border bg-surface px-3.5 py-3 max-sm:flex-wrap max-sm:gap-y-1"
                     >
                       <span className="type-ui text-text-primary">{item.title}</span>
                       <span className="type-mono text-accent-cyan">{item.timing}</span>
@@ -63,12 +63,12 @@ export function AIIntelligence() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface p-3">
+            <div className="flex flex-col items-start justify-between gap-3 rounded-md border border-border bg-surface p-3 sm:flex-row sm:items-center">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-tint">
                   <AssetPlaceholder size={16} manifestId="1:151" shape="circle" />
                 </span>
-                <p className="truncate type-body-s text-text-secondary">{conversation.prompt}</p>
+                <p className="type-body-s text-text-secondary">{conversation.prompt}</p>
               </div>
               <span className="shrink-0 rounded-sm bg-primary-tint px-3 py-1 type-eyebrow text-text-accent-light">
                 {conversation.promptAction}
