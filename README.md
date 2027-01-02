@@ -2,7 +2,9 @@
 
 A static, responsive landing page for Placement Buddy AI, an AI-powered placement preparation platform for students and fresh graduates.
 
-The page is built with React 19, Vite 8, TypeScript, and Tailwind CSS 4. It makes no backend calls and has no authentication. Every piece of copy, every link target, and every sample metric is static.
+The frontend is built with React 19, Vite 8, TypeScript, and Tailwind CSS 4. The public landing page makes no backend calls and has no authentication. Every piece of copy, every link target, and every sample metric is static.
+
+The repository also contains a FastAPI/PostgreSQL backend in `backend/`. Its current scope is typed configuration and health/readiness endpoints; production backend features are not yet implemented.
 
 ## Requirements
 
@@ -78,6 +80,12 @@ None are required. The application reads no environment variables, and no secret
 4. Deploy. Every push to the production branch redeploys automatically.
 
 Vercel's Node version follows the `engines` field in `package.json`.
+
+The frontend deploy is independent of the backend. A production backend should be deployed to Render (or an equivalent host) with `DATABASE_URL`, `APP_ENV=production`, and `CORS_ORIGINS` configured. CORS must contain the exact Vercel origin, without a trailing slash.
+
+## Backend
+
+The FastAPI service is documented in [`backend/README.md`](backend/README.md). It provides `/healthz` and `/readyz`, typed environment configuration, PostgreSQL pooling, and production-safe `/docs` handling.
 
 ## Testing and quality
 

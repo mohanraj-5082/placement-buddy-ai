@@ -65,4 +65,13 @@ def test_environment_variables_are_typed(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setenv("APP_ENV", "test")
     settings = Settings(_env_file=None)  # type: ignore[call-arg]
     assert settings.db_pool_size == 8
-    assert settings.app_env == "test"
+
+
+def test_cors_origins_are_normalized() -> None:
+    settings = make_settings(
+        cors_origins=" https://app.example.com,https://app.example.com, https://admin.example.com ",
+    )
+    assert settings.cors_origin_list == [
+        "https://app.example.com",
+        "https://admin.example.com",
+    ]

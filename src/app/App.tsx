@@ -7,5 +7,5 @@ import { LandingPage } from './LandingPage'
  */
 export function App() {
   const view = new URLSearchParams(window.location.search).get('view')
-  return view === 'showcase' ? <ComponentShowcase /> : <LandingPage />
+  return import.meta.env.DEV && view === 'showcase' ? <ComponentShowcase /> : <LandingPage />
 }

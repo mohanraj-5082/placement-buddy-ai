@@ -35,6 +35,13 @@ class Settings(BaseSettings):
     db_pool_timeout_seconds: float = Field(default=10.0, gt=0, le=60)
     db_connect_timeout_seconds: int = Field(default=5, ge=1, le=30)
     db_echo: bool = False
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """Return configured browser origins with whitespace removed and duplicates omitted."""
+        origins = (origin.strip() for origin in self.cors_origins.split(","))
+        return list(dict.fromkeys(origin for origin in origins if origin))
 
     @field_validator("database_url")
     @classmethod

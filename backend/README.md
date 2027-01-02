@@ -117,6 +117,7 @@ All settings are read from environment variables, or from `backend\.env`. Names 
 | `DB_POOL_TIMEOUT_SECONDS` | `10` | How long a request waits for a pooled connection |
 | `DB_CONNECT_TIMEOUT_SECONDS` | `5` | How long a new connection may take before failing |
 | `DB_ECHO` | `false` | Logs every SQL statement. Use only while debugging. |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated exact browser origins allowed to call the API. Add the deployed Vercel origin in production; do not use wildcards for a credentialed deployment. |
 
 Docker Compose also reads `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_PORT` from the same `.env` file. `POSTGRES_PASSWORD` has no default, so Compose refuses to start without it.
 
